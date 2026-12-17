@@ -1,0 +1,8 @@
+{
+  "appId": "com.kgm.goods",
+  "appName": "daymay",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,62 @@
+[debug] [2026-12-13T11:09:00.591Z] ----------------------------------------------------------------------
+[debug] [2026-12-13T11:09:00.596Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Administrator\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only firestore:rules --debug
+[debug] [2026-12-13T11:09:00.597Z] CLI Version:   15.38.1
+[debug] [2026-12-13T11:09:00.597Z] Platform:      win32
+[debug] [2026-12-13T11:09:00.598Z] Node Version:  v26.14.0
+[debug] [2026-12-13T11:09:00.598Z] Detected Agent: github_copilot_vscode_agent
+[debug] [2026-12-13T11:09:00.599Z] Time:          Sun Dec 13 2026 14:09:00 GMT+0300 (Arabian Standard Time)
+[debug] [2026-12-13T11:09:00.599Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-13T11:09:06.480Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-13T11:09:06.481Z] > authorizing via signed-in user (mohamedkamaratwk@gmail.com)
+[debug] [2026-12-13T11:09:06.482Z] [iam] checking project kgm-call-me for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-12-13T11:09:06.515Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:06.516Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:06.518Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/kgm-call-me:testIamPermissions [none]
+[debug] [2026-12-13T11:09:06.519Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/kgm-call-me:testIamPermissions  x-goog-user-project=kgm-call-me
+[debug] [2026-12-13T11:09:06.519Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/kgm-call-me:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-12-13T11:09:07.604Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/kgm-call-me:testIamPermissions 200
+[debug] [2026-12-13T11:09:07.605Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/kgm-call-me:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[info] 
+[info] === Deploying to 'kgm-call-me'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-13T11:09:07.618Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:07.618Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:07.619Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/kgm-call-me/databases/(default) [none]
+[debug] [2026-12-13T11:09:09.767Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/kgm-call-me/databases/(default) 200
+[debug] [2026-12-13T11:09:09.770Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/kgm-call-me/databases/(default) {"name":"projects/kgm-call-me/databases/(default)","uid":"68c4cdc9-c819-4892-85c0-88e7fe0e4f60","createTime":"2024-06-21T12:02:00.752375Z","updateTime":"2024-06-21T12:02:00.752375Z","locationId":"nam5","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-12-13T10:09:06.751920Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"s","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"IIWem6Gf0JgDMLDe4rK5wZgD"}
+[info] i  cloud.firestore: checking firestore.rules for compilation errors... 
+[debug] [2026-12-13T11:09:09.777Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:09.777Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:09.778Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/kgm-call-me:test [none]
+[debug] [2026-12-13T11:09:09.778Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/kgm-call-me:test [omitted]
+[debug] [2026-12-13T11:09:10.808Z] <<< [apiv2][status] POST https://firebaserules.googleapis.com/v1/projects/kgm-call-me:test 200
+[debug] [2026-12-13T11:09:10.811Z] <<< [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/kgm-call-me:test {}
+[info] +  cloud.firestore: rules file firestore.rules compiled successfully 
+[debug] [2026-12-13T11:09:10.813Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:10.814Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:10.814Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/kgm-call-me/releases pageSize=10&pageToken=
+[debug] [2026-12-13T11:09:11.648Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/kgm-call-me/releases 200
+[debug] [2026-12-13T11:09:11.650Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/kgm-call-me/releases {"releases":[{"name":"projects/kgm-call-me/releases/cloud.firestore","rulesetName":"projects/kgm-call-me/rulesets/713ff96c-c3f9-4149-bec7-0bdf52293e6e","createTime":"2024-06-21T12:02:06.688587Z","updateTime":"2026-12-13T11:08:28.062068Z"},{"name":"projects/kgm-call-me/releases/firebase.storage/kgm-call-me.appspot.com","rulesetName":"projects/kgm-call-me/rulesets/6a7857d5-04ff-46c3-94ca-b1fd53a15e8f","createTime":"2024-06-21T12:04:01.226707Z","updateTime":"2024-06-21T12:04:01.226707Z"}]}
+[debug] [2026-12-13T11:09:11.671Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:11.675Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:11.686Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/kgm-call-me/rulesets/713ff96c-c3f9-4149-bec7-0bdf52293e6e [none]
+[debug] [2026-12-13T11:09:12.472Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/kgm-call-me/rulesets/713ff96c-c3f9-4149-bec7-0bdf52293e6e 200
+[debug] [2026-12-13T11:09:12.520Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/kgm-call-me/rulesets/713ff96c-c3f9-4149-bec7-0bdf52293e6e [omitted]
+[info] i  firestore: latest version of firestore.rules already up to date, skipping upload... 
+[debug] [2026-12-13T11:09:12.522Z] [rules] releasing cloud.firestore with ruleset projects/kgm-call-me/rulesets/713ff96c-c3f9-4149-bec7-0bdf52293e6e
+[debug] [2026-12-13T11:09:12.523Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:12.524Z] Checked if tokens are valid: true, expires at: 1797163644424
+[debug] [2026-12-13T11:09:12.524Z] >>> [apiv2][query] PATCH https://firebaserules.googleapis.com/v1/projects/kgm-call-me/releases/cloud.firestore [none]
+[debug] [2026-12-13T11:09:12.525Z] >>> [apiv2][body] PATCH https://firebaserules.googleapis.com/v1/projects/kgm-call-me/releases/cloud.firestore {"release":{"name":"projects/kgm-call-me/releases/cloud.firestore","rulesetName":"projects/kgm-call-me/rulesets/713ff96c-c3f9-4149-bec7-0bdf52293e6e"}}
+[debug] [2026-12-13T11:09:13.439Z] <<< [apiv2][status] PATCH https://firebaserules.googleapis.com/v1/projects/kgm-call-me/releases/cloud.firestore 200
+[debug] [2026-12-13T11:09:13.491Z] <<< [apiv2][body] PATCH https://firebaserules.googleapis.com/v1/projects/kgm-call-me/releases/cloud.firestore {"name":"projects/kgm-call-me/releases/cloud.firestore","rulesetName":"projects/kgm-call-me/rulesets/713ff96c-c3f9-4149-bec7-0bdf52293e6e","createTime":"2024-06-21T12:02:06.688587Z","updateTime":"2026-12-13T11:09:10.427934Z"}
+[debug] [2026-12-13T11:09:13.491Z] [rules] updated release projects/kgm-call-me/releases/cloud.firestore
+[info] +  firestore: released rules firestore.rules to cloud.firestore 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/kgm-call-me/overview

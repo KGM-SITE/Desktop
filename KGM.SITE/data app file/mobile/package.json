@@ -1,0 +1,22 @@
+{
+  "name": "daymay-store-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android and iOS app shell for the daymay online store",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.js",
+    "sync": "npm run prepare:web && cap sync",
+    "add:android": "npm run prepare:web && cap add android",
+    "add:ios": "npm run prepare:web && cap add ios",
+    "open:android": "npm run sync && cap open android",
+    "open:ios": "npm run sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

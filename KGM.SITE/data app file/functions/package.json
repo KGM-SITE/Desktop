@@ -1,0 +1,15 @@
+{
+  "name": "goods-store-functions",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "bootstrap-admin": "node scripts/bootstrap-admin.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.1",
+    "firebase-functions": "^6.0.1"
+  }
+}

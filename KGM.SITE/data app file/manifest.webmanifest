@@ -1,0 +1,17 @@
+{
+  "name": "daymay",
+  "short_name": "daymay",
+  "description": "Thoughtful finds for everyday living.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#123f67",
+  "icons": [
+    {
+      "src": "./assets/daymay-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

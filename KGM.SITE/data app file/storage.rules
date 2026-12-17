@@ -1,0 +1,24 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function userRole() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function canManageProducts() {
+      return request.auth != null
+        && userRole() in ['admin', 'staff'];
+    }
+
+    match /products/{uploaderId}/{fileName} {
+      allow read: if true;
+      allow create, update: if canManageProducts()
+        && request.auth.uid == uploaderId
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)')
+        && fileName.matches('^[A-Za-z0-9._-]{1,100}$');
+      allow delete: if canManageProducts()
+        && (request.auth.uid == uploaderId || userRole() == 'admin');
+    }
+  }
+}

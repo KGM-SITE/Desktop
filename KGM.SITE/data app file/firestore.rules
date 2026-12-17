@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function hasRole(role) {
+      return signedIn() && userRole() == role;
+    }
+
+    function canManageProducts() {
+      return hasRole('admin') || hasRole('staff');
+    }
+
+    function validProduct(data) {
+      return data.keys().hasAll(['name', 'category', 'price', 'icon', 'color', 'description', 'position', 'imageUrl', 'imagePath', 'sizeOptions', 'colorOptions', 'inStock'])
+        && data.keys().hasOnly(['name', 'category', 'price', 'icon', 'color', 'description', 'position', 'imageUrl', 'imagePath', 'sizeOptions', 'colorOptions', 'inStock'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.category is string && data.category.size() > 0 && data.category.size() <= 50
+        && data.price is number && data.price > 0 && data.price <= 1000000
+        && data.icon is string && data.icon.size() > 0 && data.icon.size() <= 8
+        && data.color is string && data.color.matches('^#[0-9A-Fa-f]{6}$')
+        && data.description is string && data.description.size() > 0 && data.description.size() <= 500
+        && data.position is int && data.position >= 0
+        && data.imageUrl is string && data.imageUrl.size() <= 2000
+        && data.imagePath is string && data.imagePath.size() <= 300
+        && data.sizeOptions is list && data.sizeOptions.size() <= 7
+        && data.sizeOptions.hasOnly(['S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'])
+        && data.colorOptions is list && data.colorOptions.size() <= 20
+        && data.inStock is bool
+        && ((data.imageUrl == '' && data.imagePath == '')
+          || (data.imageUrl.matches('^https://firebasestorage\\.googleapis\\.com/.*$')
+            && data.imagePath.matches('^products/[A-Za-z0-9_-]{1,128}/[A-Za-z0-9._-]{1,100}$')));
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update: if canManageProducts() && validProduct(request.resource.data);
+      allow delete: if canManageProducts();
+    }
+
+    match /users/{userId} {
+      allow get: if signedIn() && (request.auth.uid == userId || hasRole('admin'));
+      allow list: if hasRole('admin');
+      allow create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
