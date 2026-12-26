@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +25,9 @@
       font-family: Arial, Helvetica, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -32,8 +35,15 @@
       color: var(--ink);
     }
 
-    button, input, select { font: inherit; }
-    button { color: inherit; }
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
 
     .topbar {
       display: flex;
@@ -57,7 +67,10 @@
       text-decoration: none;
     }
 
-    .brand-icon { width: 38px; height: 38px; }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+    }
 
     .top-note {
       color: var(--muted);
@@ -66,7 +79,8 @@
       text-transform: uppercase;
     }
 
-    .account-button, .admin-action {
+    .account-button,
+    .admin-action {
       padding: 10px 15px;
       border: 1px solid var(--green);
       border-radius: 7px;
@@ -77,29 +91,172 @@
       cursor: pointer;
     }
 
-    .account-button:hover, .admin-action:hover { background: var(--green-dark); }
-    .account-button:disabled, .admin-action:disabled { opacity: .6; cursor: not-allowed; }
+    .account-button:hover,
+    .admin-action:hover {
+      background: var(--green-dark);
+    }
 
-    .header-actions, .cart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
-    .support-chat-button { position: fixed; right: 22px; bottom: 22px; z-index: 20; min-height: 46px; padding: 10px 16px; border: 1px solid var(--green-dark); border-radius: 8px; background: var(--green-dark); color: white; font-weight: 700; cursor: pointer; box-shadow: 0 10px 24px rgb(15 98 77 / 20%); }
-    .support-chat-panel { position: fixed; right: 22px; bottom: 80px; z-index: 21; width: min(380px, calc(100% - 32px)); max-height: min(620px, calc(100vh - 110px)); padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 18px 44px rgb(32 35 31 / 18%); }
-    .support-chat-panel[hidden] { display: none; }
-    .support-chat-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .support-chat-header h2 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 400; }
-    .support-thread-picker { margin: 12px 0 8px; }
-    .support-thread-picker select { width: 100%; min-height: 38px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: white; }
-    .support-chat-messages { display: grid; align-content: start; gap: 8px; height: 300px; overflow-y: auto; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fbfbf7; }
-    .support-message { max-width: 82%; padding: 9px 11px; border-radius: 8px; background: white; border: 1px solid var(--line); font-size: 13px; line-height: 1.42; }
-    .support-message.customer { justify-self: end; border-color: #b9d7c9; background: #edf7f1; }
-    .support-message.admin { justify-self: start; }
-    .support-message small { display: block; margin-top: 4px; color: var(--muted); }
-    .support-chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 10px; }
-    .support-category-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; margin-bottom: 8px; }
-    .support-category-row label { display: grid; gap: 5px; color: #555950; font-size: 12px; font-weight: 700; }
-    .support-category-row select { min-height: 38px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: white; }
-    .support-chat-form input { min-width: 0; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; }
-    .account-button.secondary { border-color: var(--line); background: white; color: var(--ink); }
-    .account-button.secondary:hover { background: var(--paper); }
+    .account-button:disabled,
+    .admin-action:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .header-actions,
+    .cart-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .support-chat-button {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      min-height: 46px;
+      padding: 10px 16px;
+      border: 1px solid var(--green-dark);
+      border-radius: 8px;
+      background: var(--green-dark);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgb(15 98 77 / 20%);
+    }
+
+    .support-chat-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 80px;
+      z-index: 21;
+      width: min(380px, calc(100% - 32px));
+      max-height: min(620px, calc(100vh - 110px));
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: 0 18px 44px rgb(32 35 31 / 18%);
+    }
+
+    .support-chat-panel[hidden] {
+      display: none;
+    }
+
+    .support-chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .support-chat-header h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+    }
+
+    .support-thread-picker {
+      margin: 12px 0 8px;
+    }
+
+    .support-thread-picker select {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+    }
+
+    .support-chat-messages {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      height: 300px;
+      overflow-y: auto;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfbf7;
+    }
+
+    .support-message {
+      max-width: 82%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: white;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .support-message.customer {
+      justify-self: end;
+      border-color: #b9d7c9;
+      background: #edf7f1;
+    }
+
+    .support-message.admin {
+      justify-self: start;
+    }
+
+    .support-message small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+
+    .support-chat-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .support-category-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .support-category-row label {
+      display: grid;
+      gap: 5px;
+      color: #555950;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .support-category-row select {
+      min-height: 38px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+    }
+
+    .support-chat-form input {
+      min-width: 0;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    .account-button.secondary {
+      border-color: var(--line);
+      background: white;
+      color: var(--ink);
+    }
+
+    .account-button.secondary:hover {
+      background: var(--paper);
+    }
 
     .cart-panel {
       width: min(1200px, calc(100% - 40px));
@@ -110,36 +267,207 @@
       background: var(--surface);
     }
 
-    .cart-panel[hidden], .cart-panel [hidden], .admin-panel [hidden] { display: none; }
-    .cart-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .cart-header h2 { margin: 0; font-family: var(--serif); font-size: 25px; font-weight: 400; }
-    .cart-line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .cart-line p { margin: 0; font-size: 14px; }
-    .cart-quantity { display: flex; align-items: center; gap: 8px; }
-    .cart-quantity button, .cart-remove { min-width: 32px; min-height: 32px; border: 1px solid var(--line); border-radius: 6px; background: white; cursor: pointer; }
-    .cart-remove { padding: 5px 9px; color: #a33324; }
-    .cart-summary { display: flex; justify-content: space-between; gap: 12px; margin: 17px 0; font-size: 15px; font-weight: 700; }
-    .checkout-form { margin-top: 20px; }
-    .checkout-form h3 { margin-top: 0; }
-    .checkout-form .admin-form { margin-top: 14px; }
-    .checkout-disclaimer { margin: 14px 0; padding: 12px; border-radius: 7px; background: #f2efe5; color: #555950; font-size: 13px; line-height: 1.5; }
-    .payment-divider { display: flex; align-items: center; gap: 12px; margin: 14px 0; color: var(--muted); font-size: 12px; }
-    .payment-divider::before, .payment-divider::after { height: 1px; flex: 1; background: var(--line); content: ""; }
-    #paypal-payment[hidden], #image-preview[hidden] { display: none; }
-    #paypal-buttons { max-width: 500px; }
-    .image-preview { width: 96px; height: 96px; border-radius: 8px; object-fit: cover; }
-    .order-confirmation { margin-top: 18px; padding: 16px; border: 1px solid #c8d8ca; border-radius: 8px; background: #eff5ed; }
-    .order-confirmation[hidden] { display: none; }
-    .order-confirmation h3 { margin: 0 0 7px; }
-    .order-confirmation p { margin: 5px 0; font-size: 14px; line-height: 1.5; }
-    .order-list { display: grid; gap: 9px; padding: 0; list-style: none; }
-    .order-list-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 8px; }
-    .order-list-item p { margin: 4px 0; font-size: 13px; line-height: 1.45; }
-    .order-list-item select { min-height: 36px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: white; }
-    .product-card { display: flex; flex-direction: column; }
-    .add-to-cart { align-self: flex-start; margin: 10px 0 0 2px; padding: 7px 11px; border: 1px solid var(--green); border-radius: 6px; background: transparent; color: var(--green); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .add-to-cart:hover { background: var(--green); color: white; }
-    .product-options-note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .cart-panel[hidden],
+    .cart-panel [hidden],
+    .admin-panel [hidden] {
+      display: none;
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-header h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    .cart-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-line p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .cart-quantity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-quantity button,
+    .cart-remove {
+      min-width: 32px;
+      min-height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .cart-remove {
+      padding: 5px 9px;
+      color: #a33324;
+    }
+
+    .cart-summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 17px 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .checkout-form {
+      margin-top: 20px;
+    }
+
+    .checkout-form h3 {
+      margin-top: 0;
+    }
+
+    .checkout-form .admin-form {
+      margin-top: 14px;
+    }
+
+    .checkout-disclaimer {
+      margin: 14px 0;
+      padding: 12px;
+      border-radius: 7px;
+      background: #f2efe5;
+      color: #555950;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .payment-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .payment-divider::before,
+    .payment-divider::after {
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+      content: "";
+    }
+
+    #paypal-payment[hidden],
+    #image-preview[hidden] {
+      display: none;
+    }
+
+    #paypal-buttons {
+      max-width: 500px;
+    }
+
+    .image-preview {
+      width: 96px;
+      height: 96px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .order-confirmation {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid #c8d8ca;
+      border-radius: 8px;
+      background: #eff5ed;
+    }
+
+    .order-confirmation[hidden] {
+      display: none;
+    }
+
+    .order-confirmation h3 {
+      margin: 0 0 7px;
+    }
+
+    .order-confirmation p {
+      margin: 5px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .order-list {
+      display: grid;
+      gap: 9px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .order-list-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 12px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .order-list-item p {
+      margin: 4px 0;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .order-list-item select {
+      min-height: 36px;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .add-to-cart {
+      align-self: flex-start;
+      margin: 10px 0 0 2px;
+      padding: 7px 11px;
+      border: 1px solid var(--green);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-to-cart:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .product-options-note {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
     .product-dialog {
       width: min(520px, calc(100% - 28px));
       max-height: min(90vh, 760px);
@@ -150,19 +478,93 @@
       background: var(--surface);
       color: var(--ink);
     }
-    .product-dialog::backdrop { background: rgb(16 31 41 / 62%); }
-    .product-dialog[open] { display: grid; gap: 14px; }
-    .product-dialog-header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
-    .product-dialog-header h2 { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 400; }
-    .product-dialog-close { flex: 0 0 auto; padding: 7px 11px; border: 1px solid var(--line); border-radius: 7px; background: white; cursor: pointer; }
-    .product-dialog-art { display: grid; min-height: 190px; place-items: center; overflow: hidden; border-radius: 10px; background: var(--art-bg, #d9e3d3); }
-    .product-dialog-art img { width: 100%; max-height: 280px; object-fit: cover; }
-    .product-dialog-art span { font-size: 76px; }
-    .product-dialog-price { margin: 0; color: var(--green-dark); font-size: 19px; font-weight: 700; }
-    .product-dialog-description { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-    .product-option-field { display: grid; gap: 6px; color: #555950; font-size: 13px; font-weight: 700; }
-    .product-option-field select { min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); font: inherit; }
-    .product-dialog[hidden] { display: none; }
+
+    .product-dialog::backdrop {
+      background: rgb(16 31 41 / 62%);
+    }
+
+    .product-dialog[open] {
+      display: grid;
+      gap: 14px;
+    }
+
+    .product-dialog-header {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-dialog-header h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+    }
+
+    .product-dialog-close {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .product-dialog-art {
+      display: grid;
+      min-height: 190px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--art-bg, #d9e3d3);
+    }
+
+    .product-dialog-art img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+    }
+
+    .product-dialog-art span {
+      font-size: 76px;
+    }
+
+    .product-dialog-price {
+      margin: 0;
+      color: var(--green-dark);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .product-dialog-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .product-option-field {
+      display: grid;
+      gap: 6px;
+      color: #555950;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .product-option-field select {
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .product-dialog[hidden] {
+      display: none;
+    }
 
     .admin-panel {
       width: min(1200px, calc(100% - 40px));
@@ -173,15 +575,55 @@
       background: var(--surface);
     }
 
-    .admin-panel[hidden], .admin-panel [hidden] { display: none; }
-    .admin-panel h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 25px; font-weight: 400; }
-    .admin-panel h3 { margin: 22px 0 12px; font-size: 15px; }
-    .admin-status { margin: 12px 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
-    .admin-status.error { color: #a33324; }
-    .admin-status.success { color: var(--green); }
-    .admin-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .admin-form label { display: grid; gap: 6px; color: #555950; font-size: 12px; font-weight: 700; }
-    .admin-form input, .admin-form select, .admin-form textarea {
+    .admin-panel[hidden],
+    .admin-panel [hidden] {
+      display: none;
+    }
+
+    .admin-panel h2 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    .admin-panel h3 {
+      margin: 22px 0 12px;
+      font-size: 15px;
+    }
+
+    .admin-status {
+      margin: 12px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .admin-status.error {
+      color: #a33324;
+    }
+
+    .admin-status.success {
+      color: var(--green);
+    }
+
+    .admin-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .admin-form label {
+      display: grid;
+      gap: 6px;
+      color: #555950;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .admin-form input,
+    .admin-form select,
+    .admin-form textarea {
       width: 100%;
       min-height: 42px;
       padding: 9px 11px;
@@ -192,28 +634,149 @@
       font: inherit;
       font-size: 14px;
     }
-    .admin-form textarea { min-height: 72px; resize: vertical; }
-    .admin-form .full-width { grid-column: 1 / -1; }
-    .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 12px; }
-    .admin-action.secondary { border-color: var(--line); background: white; color: var(--ink); }
-    .admin-action.secondary:hover { background: var(--paper); }
-    .admin-action.danger { border-color: #a33324; background: white; color: #a33324; }
-    .invite-link { width: 100%; margin-top: 8px; }
-    .admin-list { display: grid; gap: 8px; padding: 0; list-style: none; }
-    .admin-list-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
-    .admin-list-item p { margin: 0; font-size: 13px; }
-    .admin-list-item small { color: var(--muted); }
-    .admin-list-item select { min-height: 36px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: white; }
-    .admin-divider { height: 1px; margin: 22px 0; border: 0; background: var(--line); }
-    .dashboard-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 8px; }
-    .dashboard-metric { min-height: 112px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fbfbf7; }
-    .dashboard-metric small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; }
-    .dashboard-metric strong { display: block; margin-top: 8px; color: var(--blue); font-family: var(--serif); font-size: 30px; line-height: 1; }
-    .dashboard-metric p { margin: 8px 0 0; color: #555950; font-size: 12px; }
-    .dashboard-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 760px) { .dashboard-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-actions { grid-template-columns: 1fr; } }
-    @media (max-width: 430px) { .dashboard-overview { grid-template-columns: 1fr; } }
-    .dashboard-actions button { min-height: 42px; }
+
+    .admin-form textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .admin-form .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .admin-action.secondary {
+      border-color: var(--line);
+      background: white;
+      color: var(--ink);
+    }
+
+    .admin-action.secondary:hover {
+      background: var(--paper);
+    }
+
+    .admin-action.danger {
+      border-color: #a33324;
+      background: white;
+      color: #a33324;
+    }
+
+    .invite-link {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .admin-list {
+      display: grid;
+      gap: 8px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .admin-list-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .admin-list-item p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .admin-list-item small {
+      color: var(--muted);
+    }
+
+    .admin-list-item select {
+      min-height: 36px;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+    }
+
+    .admin-divider {
+      height: 1px;
+      margin: 22px 0;
+      border: 0;
+      background: var(--line);
+    }
+
+    .dashboard-overview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 8px;
+    }
+
+    .dashboard-metric {
+      min-height: 112px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfbf7;
+    }
+
+    .dashboard-metric small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .dashboard-metric strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--blue);
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .dashboard-metric p {
+      margin: 8px 0 0;
+      color: #555950;
+      font-size: 12px;
+    }
+
+    .dashboard-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .dashboard-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dashboard-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .dashboard-overview {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dashboard-actions button {
+      min-height: 42px;
+    }
 
     main {
       width: min(1200px, calc(100% - 40px));
@@ -304,7 +867,12 @@
       background: #fff;
     }
 
-    .search-icon { width: 18px; height: 18px; flex: 0 0 auto; color: var(--muted); }
+    .search-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      color: var(--muted);
+    }
 
     .search-box input {
       width: 100%;
@@ -332,7 +900,9 @@
       cursor: pointer;
     }
 
-    .clear-search.visible { display: inline-flex; }
+    .clear-search.visible {
+      display: inline-flex;
+    }
 
     .filter-select {
       height: 48px;
@@ -372,7 +942,9 @@
       transition: background .15s ease, color .15s ease, border-color .15s ease;
     }
 
-    .category-button:hover { border-color: #9eaa9e; }
+    .category-button:hover {
+      border-color: #9eaa9e;
+    }
 
     .category-button[aria-pressed="true"] {
       border-color: var(--green);
@@ -406,7 +978,9 @@
       cursor: pointer;
     }
 
-    .reset-button[hidden] { display: none; }
+    .reset-button[hidden] {
+      display: none;
+    }
 
     .product-grid {
       display: grid;
@@ -414,7 +988,9 @@
       gap: 30px 20px;
     }
 
-    .product-card { min-width: 0; }
+    .product-card {
+      min-width: 0;
+    }
 
     .product-art {
       position: relative;
@@ -426,7 +1002,8 @@
       background: var(--art-bg);
     }
 
-    .product-art::before, .product-art::after {
+    .product-art::before,
+    .product-art::after {
       position: absolute;
       width: 170px;
       height: 170px;
@@ -435,8 +1012,13 @@
       content: "";
     }
 
-    .product-art::before { transform: translate(-45px, 55px); }
-    .product-art::after { transform: translate(70px, -90px); }
+    .product-art::before {
+      transform: translate(-45px, 55px);
+    }
+
+    .product-art::after {
+      transform: translate(70px, -90px);
+    }
 
     .product-emoji {
       z-index: 1;
@@ -454,7 +1036,9 @@
       object-fit: cover;
     }
 
-    .product-card:hover .product-emoji { transform: translateY(-4px) scale(1.04); }
+    .product-card:hover .product-emoji {
+      transform: translateY(-4px) scale(1.04);
+    }
 
     .product-details {
       display: flex;
@@ -491,9 +1075,22 @@
       text-align: center;
     }
 
-    .empty-state[hidden] { display: none; }
-    .empty-state h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 27px; font-weight: 400; }
-    .empty-state p { margin: 0; color: var(--muted); font-size: 14px; }
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
 
     footer {
       padding: 24px 20px;
@@ -504,45 +1101,132 @@
     }
 
     @media (max-width: 900px) {
-      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .product-art { min-height: 220px; }
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .product-art {
+        min-height: 220px;
+      }
     }
 
     @media (max-width: 680px) {
-      .topbar { gap: 12px; }
-      .top-note { display: none; }
-      .header-actions { gap: 6px; }
-      .account-button { padding: 9px 10px; font-size: 12px; }
-      .admin-panel { padding: 18px; }
-      .cart-panel { padding: 18px; }
-      .admin-form { grid-template-columns: 1fr; }
-      .admin-form .full-width { grid-column: auto; }
-      main { padding-top: 40px; }
-      .intro { display: block; min-height: 260px; }
-      .intro-copy { margin-top: 17px; }
-      .intro::after { right: -170px; top: -150px; }
-      .search-panel { grid-template-columns: 1fr 1fr; }
-      .search-box { grid-column: 1 / -1; }
-      .filter-select { width: 100%; }
-      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 13px; }
-      .product-art { min-height: 190px; }
-      .product-emoji { font-size: 68px; }
-      .top-note { font-size: 10px; }
+      .topbar {
+        gap: 12px;
+      }
+
+      .top-note {
+        display: none;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .account-button {
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+
+      .admin-panel {
+        padding: 18px;
+      }
+
+      .cart-panel {
+        padding: 18px;
+      }
+
+      .admin-form {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-form .full-width {
+        grid-column: auto;
+      }
+
+      main {
+        padding-top: 40px;
+      }
+
+      .intro {
+        display: block;
+        min-height: 260px;
+      }
+
+      .intro-copy {
+        margin-top: 17px;
+      }
+
+      .intro::after {
+        right: -170px;
+        top: -150px;
+      }
+
+      .search-panel {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .search-box {
+        grid-column: 1 / -1;
+      }
+
+      .filter-select {
+        width: 100%;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 13px;
+      }
+
+      .product-art {
+        min-height: 190px;
+      }
+
+      .product-emoji {
+        font-size: 68px;
+      }
+
+      .top-note {
+        font-size: 10px;
+      }
     }
 
     @media (max-width: 390px) {
-      .cart-line { grid-template-columns: minmax(0, 1fr) auto; }
-      .cart-remove { grid-column: 2; justify-self: end; }
-      .product-art { min-height: 155px; }
-      .product-name { font-size: 16px; }
-      .product-price { font-size: 13px; }
+      .cart-line {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .cart-remove {
+        grid-column: 2;
+        justify-self: end;
+      }
+
+      .product-art {
+        min-height: 155px;
+      }
+
+      .product-name {
+        font-size: 16px;
+      }
+
+      .product-price {
+        font-size: 13px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <a class="wordmark" href="#" aria-label="daymay home">
@@ -551,18 +1235,22 @@
     </a>
     <span class="top-note">Thoughtful finds, every day</span>
     <div class="header-actions">
-      <button class="account-button secondary" id="account-button" type="button" aria-expanded="false" aria-controls="admin-panel">Account / sign in</button>
-      <button class="account-button" id="cart-button" type="button" aria-expanded="false" aria-controls="cart-panel">Cart (0)</button>
+      <button class="account-button secondary" id="account-button" type="button" aria-expanded="false"
+        aria-controls="admin-panel">Account / sign in</button>
+      <button class="account-button" id="cart-button" type="button" aria-expanded="false"
+        aria-controls="cart-panel">Cart (0)</button>
     </div>
   </header>
 
-  <button class="support-chat-button" id="support-chat-button" type="button" aria-expanded="false" aria-controls="support-chat-panel">Help desk</button>
+  <button class="support-chat-button" id="support-chat-button" type="button" aria-expanded="false"
+    aria-controls="support-chat-panel">Help desk</button>
   <aside class="support-chat-panel" id="support-chat-panel" aria-label="Support chat" hidden>
     <div class="support-chat-header">
       <h2>Help desk</h2>
       <button class="product-dialog-close" id="close-support-chat" type="button">Close</button>
     </div>
-    <p class="admin-status" id="support-chat-status" role="status" aria-live="polite">Sign in to start a support chat.</p>
+    <p class="admin-status" id="support-chat-status" role="status" aria-live="polite">Sign in to start a support chat.
+    </p>
     <div class="support-thread-picker" id="support-thread-picker" hidden>
       <select id="support-thread-select" aria-label="Customer support thread">
         <option value="">Select a customer chat</option>
@@ -589,7 +1277,8 @@
     </div>
     <div class="support-chat-messages" id="support-chat-messages"></div>
     <form class="support-chat-form" id="support-chat-form">
-      <input id="support-chat-input" type="text" maxlength="1000" placeholder="Type a message" autocomplete="off" required>
+      <input id="support-chat-input" type="text" maxlength="1000" placeholder="Type a message" autocomplete="off"
+        required>
       <button class="admin-action" type="submit">Send</button>
     </form>
   </aside>
@@ -609,7 +1298,8 @@
       <span>Delivery fee (cash on delivery)</span>
       <span id="cart-delivery-fee"></span>
     </div>
-    <p class="checkout-disclaimer">The delivery fee shown above is payable separately in cash to the driver. Online card/PayPal payment covers only the product subtotal in USD.</p>
+    <p class="checkout-disclaimer">The delivery fee shown above is payable separately in cash to the driver. Online
+      card/PayPal payment covers only the product subtotal in USD.</p>
     <form class="checkout-form" id="checkout-form" hidden>
       <h3>Delivery and contact details</h3>
       <div class="admin-form">
@@ -641,11 +1331,14 @@
           <textarea id="checkout-note" maxlength="500"></textarea>
         </label>
         <div class="full-width">
-          <button class="admin-action secondary" id="share-delivery-location" type="button">Use my current location for delivery</button>
-          <p class="admin-status" id="delivery-location-status" role="status" aria-live="polite">Location sharing is optional and used only to help the assigned driver find you.</p>
+          <button class="admin-action secondary" id="share-delivery-location" type="button">Use my current location for
+            delivery</button>
+          <p class="admin-status" id="delivery-location-status" role="status" aria-live="polite">Location sharing is
+            optional and used only to help the assigned driver find you.</p>
         </div>
         <label class="full-width" id="create-account-option">
-          <span><input id="create-account-at-checkout" type="checkbox"> Create an account with this email to see your order history</span>
+          <span><input id="create-account-at-checkout" type="checkbox"> Create an account with this email to see your
+            order history</span>
         </label>
         <label class="full-width" id="checkout-password-area" hidden>Password for your new account
           <input id="checkout-password" type="password" autocomplete="new-password" minlength="8">
@@ -657,7 +1350,8 @@
         <div class="full-width" id="paypal-payment" hidden>
           <p class="payment-divider">Or pay by card or PayPal</p>
           <div id="paypal-buttons"></div>
-          <button class="admin-action secondary" id="retry-paypal-verification" type="button" hidden>Retry payment verification</button>
+          <button class="admin-action secondary" id="retry-paypal-verification" type="button" hidden>Retry payment
+            verification</button>
         </div>
       </div>
     </form>
@@ -665,20 +1359,23 @@
       <h3 id="order-confirmation-title">Order request received</h3>
       <p id="order-confirmation-id"></p>
       <p id="order-confirmation-total"></p>
-      <p id="order-confirmation-message">You have not been charged. The delivery fee is payable separately in cash on delivery.</p>
+      <p id="order-confirmation-message">You have not been charged. The delivery fee is payable separately in cash on
+        delivery.</p>
     </div>
   </section>
 
   <section class="admin-panel" id="tracking-page" hidden>
     <h2>Delivery tracking</h2>
     <p class="admin-status" id="tracking-status" role="status" aria-live="polite">Connecting to the delivery…</p>
-    <div id="tracking-map" style="height: min(65vh, 560px); min-height: 320px; border-radius: 12px;" aria-label="Live delivery map"></div>
+    <div id="tracking-map" style="height: min(65vh, 560px); min-height: 320px; border-radius: 12px;"
+      aria-label="Live delivery map"></div>
   </section>
 
   <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
     <div class="product-dialog-header">
       <h2 id="product-dialog-title"></h2>
-      <button class="product-dialog-close" id="close-product-dialog" type="button" aria-label="Close product details">Close</button>
+      <button class="product-dialog-close" id="close-product-dialog" type="button"
+        aria-label="Close product details">Close</button>
     </div>
     <div class="product-dialog-art" id="product-dialog-art"></div>
     <p class="product-dialog-price" id="product-dialog-price"></p>
@@ -713,7 +1410,8 @@
       </form>
       <hr class="admin-divider">
       <h3>Create a customer account</h3>
-      <p class="admin-status">Enter your first name, last name, email, and a password. We will sign you in automatically so you can see your order history. Already have an account? Use the sign-in form above.</p>
+      <p class="admin-status">Enter your first name, last name, email, and a password. We will sign you in automatically
+        so you can see your order history. Already have an account? Use the sign-in form above.</p>
       <form class="admin-form" id="customer-sign-up-form">
         <label>First name
           <input id="customer-sign-up-first-name" autocomplete="given-name" maxlength="50" required>
@@ -735,7 +1433,8 @@
     <div id="owner-setup-area">
       <hr class="admin-divider">
       <h3>Create the first owner admin</h3>
-      <p class="admin-status">One-time setup only. You need the setup code configured by the site owner. After the first admin is created, this form cannot grant admin access.</p>
+      <p class="admin-status">One-time setup only. You need the setup code configured by the site owner. After the first
+        admin is created, this form cannot grant admin access.</p>
       <form class="admin-form" id="owner-setup-form">
         <label>Owner email
           <input id="owner-setup-email" type="email" autocomplete="username" maxlength="254" required>
@@ -761,16 +1460,30 @@
         <hr class="admin-divider">
         <h3>Dashboard overview</h3>
         <div class="dashboard-overview">
-          <div class="dashboard-metric"><small>Total orders</small><strong id="dashboard-orders">0</strong><p id="dashboard-orders-note">Loading order activity</p></div>
-          <div class="dashboard-metric"><small>Customers</small><strong id="dashboard-customers">0</strong><p>Registered shopper accounts</p></div>
-          <div class="dashboard-metric"><small>Products</small><strong id="dashboard-products">0</strong><p id="dashboard-products-note">Catalog items</p></div>
-          <div class="dashboard-metric"><small>Staff accounts</small><strong id="dashboard-staff">0</strong><p>Operational team accounts</p></div>
-          <div class="dashboard-metric"><small>Active deliveries</small><strong id="dashboard-deliveries">0</strong><p>Drivers currently sharing location</p></div>
-          <div class="dashboard-metric"><small>Open tickets</small><strong id="dashboard-tickets">0</strong><p>Customer help-desk requests</p></div>
+          <div class="dashboard-metric"><small>Total orders</small><strong id="dashboard-orders">0</strong>
+            <p id="dashboard-orders-note">Loading order activity</p>
+          </div>
+          <div class="dashboard-metric"><small>Customers</small><strong id="dashboard-customers">0</strong>
+            <p>Registered shopper accounts</p>
+          </div>
+          <div class="dashboard-metric"><small>Products</small><strong id="dashboard-products">0</strong>
+            <p id="dashboard-products-note">Catalog items</p>
+          </div>
+          <div class="dashboard-metric"><small>Staff accounts</small><strong id="dashboard-staff">0</strong>
+            <p>Operational team accounts</p>
+          </div>
+          <div class="dashboard-metric"><small>Active deliveries</small><strong id="dashboard-deliveries">0</strong>
+            <p>Drivers currently sharing location</p>
+          </div>
+          <div class="dashboard-metric"><small>Open tickets</small><strong id="dashboard-tickets">0</strong>
+            <p>Customer help-desk requests</p>
+          </div>
         </div>
         <div class="dashboard-actions">
-          <button class="admin-action secondary" type="button" data-dashboard-target="product-management">Manage products</button>
-          <button class="admin-action secondary" type="button" data-dashboard-target="account-management">Manage accounts</button>
+          <button class="admin-action secondary" type="button" data-dashboard-target="product-management">Manage
+            products</button>
+          <button class="admin-action secondary" type="button" data-dashboard-target="account-management">Manage
+            accounts</button>
           <button class="admin-action secondary" type="button" data-dashboard-target="admin-orders">View orders</button>
         </div>
       </section>
@@ -834,7 +1547,9 @@
       <div id="admin-orders" hidden>
         <hr class="admin-divider">
         <h3>Customer order requests</h3>
-        <p class="admin-status">Confirm an order, send it to the store, and follow its preparation and delivery status here. Assign a driver after the store marks it ready. PayPal orders show as paid only after server-side verification.</p>
+        <p class="admin-status">Confirm an order, send it to the store, and follow its preparation and delivery status
+          here. Assign a driver after the store marks it ready. PayPal orders show as paid only after server-side
+          verification.</p>
         <label class="admin-status invite-link" id="tracking-link-area" hidden>
           Private customer tracking link (expires in 48 hours) — share only with the customer
           <input class="invite-link" id="tracking-link" type="url" readonly>
@@ -846,44 +1561,51 @@
       <div id="driver-deliveries" hidden>
         <hr class="admin-divider">
         <h3>My assigned deliveries</h3>
-        <p class="admin-status">Start sharing only when you begin the delivery. Your location is sent while this page is open and stops when you pause or complete the delivery.</p>
+        <p class="admin-status">Start sharing only when you begin the delivery. Your location is sent while this page is
+          open and stops when you pause or complete the delivery.</p>
         <ul class="order-list" id="driver-order-list"></ul>
       </div>
 
       <div id="store-orders" hidden>
         <hr class="admin-divider">
         <h3>Store preparation queue</h3>
-        <p class="admin-status">Prepare orders sent by the admin, then mark each order ready for driver pickup. Customer and payment details are not shown.</p>
+        <p class="admin-status">Prepare orders sent by the admin, then mark each order ready for driver pickup. Customer
+          and payment details are not shown.</p>
         <ul class="order-list" id="store-order-list"></ul>
       </div>
 
       <div id="security-tracking" hidden>
         <hr class="admin-divider">
         <h3>Active delivery monitoring</h3>
-        <p class="admin-status">Security can view current locations for active deliveries only. Customer names, addresses, contact details, and payment records are not shown.</p>
+        <p class="admin-status">Security can view current locations for active deliveries only. Customer names,
+          addresses, contact details, and payment records are not shown.</p>
         <p class="admin-status" id="security-tracking-status" role="status" aria-live="polite"></p>
-        <div id="security-map" style="height: min(55vh, 440px); min-height: 280px; border-radius: 12px;" aria-label="Active delivery locations"></div>
+        <div id="security-map" style="height: min(55vh, 440px); min-height: 280px; border-radius: 12px;"
+          aria-label="Active delivery locations"></div>
         <ul class="order-list" id="security-delivery-list"></ul>
       </div>
 
       <div id="hr-directory" hidden>
         <hr class="admin-divider">
         <h3>Employee directory</h3>
-        <p class="admin-status">View employee email addresses and departments. HR cannot create accounts or change permissions.</p>
+        <p class="admin-status">View employee email addresses and departments. HR cannot create accounts or change
+          permissions.</p>
         <ul class="admin-list" id="employee-directory-list"></ul>
       </div>
 
       <div id="finance-orders" hidden>
         <hr class="admin-divider">
         <h3>Orders and payments</h3>
-        <p class="admin-status">Finance can see order items, totals, order status, and payment status. Customer contact and delivery details are not shown.</p>
+        <p class="admin-status">Finance can see order items, totals, order status, and payment status. Customer contact
+          and delivery details are not shown.</p>
         <ul class="order-list" id="finance-order-list"></ul>
       </div>
 
       <div id="account-management" hidden>
         <hr class="admin-divider">
         <h3>Accounts and permissions</h3>
-        <p class="admin-status">Only admins can view these records, create accounts, or change roles. Customer profiles and staff accounts are shown separately; passwords are never stored here.</p>
+        <p class="admin-status">Only admins can view these records, create accounts, or change roles. Customer profiles
+          and staff accounts are shown separately; passwords are never stored here.</p>
         <form class="admin-form" id="create-account-form">
           <label>Email
             <input id="new-account-email" type="email" autocomplete="off" required>
@@ -909,7 +1631,8 @@
           <input class="invite-link" id="invite-link" type="url" readonly>
         </label>
         <h3>Customer Database</h3>
-        <p class="admin-status">Shopper account profiles with the customer's name and email. Order details are shown in the order management section.</p>
+        <p class="admin-status">Shopper account profiles with the customer's name and email. Order details are shown in
+          the order management section.</p>
         <ul class="admin-list" id="customer-profiles" aria-live="polite"></ul>
         <h3>User Accounts</h3>
         <p class="admin-status">Staff and admin sign-in accounts and their assigned permissions.</p>
@@ -934,9 +1657,12 @@
             <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"></circle>
             <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
           </svg>
-          <input id="product-search" type="search" placeholder="Search products..." autocomplete="off" aria-label="Search products">
+          <input id="product-search" type="search" placeholder="Search products..." autocomplete="off"
+            aria-label="Search products">
           <button class="clear-search" id="clear-search" type="button" aria-label="Clear search">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m4 4 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
           </button>
         </label>
         <label>
@@ -1177,7 +1903,7 @@
       try {
         const parsed = JSON.parse(key);
         if (Array.isArray(parsed) && parsed.length === 3 && typeof parsed[0] === "string" &&
-            typeof parsed[1] === "string" && typeof parsed[2] === "string") {
+          typeof parsed[1] === "string" && typeof parsed[2] === "string") {
           [productId, size, color] = parsed;
         }
       } catch {
@@ -1272,8 +1998,8 @@
         <article class="product-card">
           <div class="product-art" style="--art-bg:${/^#[\da-f]{6}$/i.test(product.color) ? product.color : "#d9e3d3"}" role="img" aria-label="${escapeHtml(product.description)}">
             ${typeof product.imageUrl === "string" && product.imageUrl.startsWith("https://")
-              ? `<img class="product-photo" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.name)}">`
-              : `<span class="product-emoji" aria-hidden="true">${escapeHtml(product.icon)}</span>`}
+          ? `<img class="product-photo" src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.name)}">`
+          : `<span class="product-emoji" aria-hidden="true">${escapeHtml(product.icon)}</span>`}
           </div>
           <div class="product-details">
             <div>
@@ -1283,10 +2009,10 @@
             <p class="product-price">$${product.price.toFixed(2)}</p>
           </div>
           ${product.inStock === false
-            ? `<p class="product-options-note" style="color:#a33324;font-weight:700">Out of stock</p>`
-            : product.sizeOptions.length || product.colorOptions.length
-              ? `<p class="product-options-note">Choose your size and color</p>`
-              : `<p class="product-options-note">In stock</p>`}
+          ? `<p class="product-options-note" style="color:#a33324;font-weight:700">Out of stock</p>`
+          : product.sizeOptions.length || product.colorOptions.length
+            ? `<p class="product-options-note">Choose your size and color</p>`
+            : `<p class="product-options-note">In stock</p>`}
           <button class="add-to-cart" type="button" data-view-product="${escapeHtml(product.id)}">${product.inStock === false ? "View unavailable product" : "View product &amp; options"}</button>
         </article>
       `).join("");
@@ -1318,8 +2044,8 @@
       cartItems.innerHTML = lines.length ? lines.map(({ key, product, size, color, quantity }) => `
         <div class="cart-line">
           <p><strong>${escapeHtml(product.name)}</strong>${size || color
-            ? `<br><small>${[size && `Size: ${size}`, color && `Color: ${color}`].filter(Boolean).map(escapeHtml).join(" · ")}</small>`
-            : ""}<br>$${product.price.toFixed(2)} each</p>
+          ? `<br><small>${[size && `Size: ${size}`, color && `Color: ${color}`].filter(Boolean).map(escapeHtml).join(" · ")}</small>`
+          : ""}<br>$${product.price.toFixed(2)} each</p>
           <div class="cart-quantity">
             <button type="button" aria-label="Remove one ${escapeHtml(product.name)}" data-cart-change="${escapeHtml(key)}" data-quantity-change="-1">−</button>
             <span>${quantity}</span>
@@ -1398,8 +2124,8 @@
             <p>Product subtotal: $${Number(order.subtotal).toFixed(2)} USD · Payment: ${escapeHtml(paymentSummary(order))}</p>
             ${deliveryFeeSummary(order) ? `<p>${escapeHtml(deliveryFeeSummary(order))}</p>` : ""}
             ${["requested", "awaiting_payment", "confirmed"].includes(order.status)
-              ? `<button class="admin-action danger" type="button" data-cancel-customer-order="${escapeHtml(order.id)}">Cancel order</button>`
-              : ""}
+          ? `<button class="admin-action danger" type="button" data-cancel-customer-order="${escapeHtml(order.id)}">Cancel order</button>`
+          : ""}
           </div>
         </li>
       `).join("") : "<li class=\"admin-status\">No orders yet.</li>";
@@ -1415,8 +2141,8 @@
             <p>${escapeHtml(order.contact.name)} · ${escapeHtml(order.contact.email)} · ${escapeHtml(order.contact.phone)}</p>
             <p>${escapeHtml(order.contact.address.street)}, ${escapeHtml(order.contact.address.city)}, ${escapeHtml(order.contact.address.region)} ${escapeHtml(order.contact.address.postalCode)}, ${escapeHtml(order.contact.address.country)}</p>
             ${order.contact.address.location
-              ? `<p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${order.contact.address.location.latitude},${order.contact.address.location.longitude}`)}" target="_blank" rel="noopener">Open customer pin in Google Maps</a></p>`
-              : ""}
+          ? `<p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${order.contact.address.location.latitude},${order.contact.address.location.longitude}`)}" target="_blank" rel="noopener">Open customer pin in Google Maps</a></p>`
+          : ""}
             <p>${orderItemsSummary(order.items)}</p>
             <p>Product subtotal: $${Number(order.subtotal).toFixed(2)} USD</p>
             ${deliveryFeeSummary(order) ? `<p>${escapeHtml(deliveryFeeSummary(order))}</p>` : ""}
@@ -1436,20 +2162,20 @@
             ` : ""}
             ${order.trackingActive ? "<p class=\"admin-status\">Driver location sharing is active.</p>" : ""}
             ${order.driverLocation
-              ? `<p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${order.driverLocation.latitude},${order.driverLocation.longitude}`)}" target="_blank" rel="noopener">View current driver location</a> · updated ${escapeHtml(formatDate(order.driverLocation.updatedAt))}</p>`
-              : order.trackingActive ? "<p class=\"admin-status\">Waiting for a fresh driver location update.</p>" : ""}
+          ? `<p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${order.driverLocation.latitude},${order.driverLocation.longitude}`)}" target="_blank" rel="noopener">View current driver location</a> · updated ${escapeHtml(formatDate(order.driverLocation.updatedAt))}</p>`
+          : order.trackingActive ? "<p class=\"admin-status\">Waiting for a fresh driver location update.</p>" : ""}
             ${order.paymentMethod === "cash" && order.paymentStatus === "due_on_delivery" && order.status !== "cancelled"
-              ? `<button class="admin-action secondary" type="button" data-record-cash="${escapeHtml(order.id)}">Record product cash received</button>`
-              : ""}
+          ? `<button class="admin-action secondary" type="button" data-record-cash="${escapeHtml(order.id)}">Record product cash received</button>`
+          : ""}
             ${order.deliveryFeePaymentStatus === "due_on_delivery" && order.status !== "cancelled"
-              ? `<button class="admin-action secondary" type="button" data-record-delivery-fee="${escapeHtml(order.id)}" data-delivery-fee="${Number(order.deliveryFeeKwd)}">Record ${Number(order.deliveryFeeKwd).toFixed(3)} KWD delivery fee received</button>`
-              : ""}
+          ? `<button class="admin-action secondary" type="button" data-record-delivery-fee="${escapeHtml(order.id)}" data-delivery-fee="${Number(order.deliveryFeeKwd)}">Record ${Number(order.deliveryFeeKwd).toFixed(3)} KWD delivery fee received</button>`
+          : ""}
           </div>
           ${["requested", "awaiting_payment", "confirmed"].includes(order.status) ? `
             <label>Order status
               <select aria-label="Status for order ${escapeHtml(order.id)}" data-order-status="${escapeHtml(order.id)}">
                 ${[order.status, "confirmed", "cancelled"].filter((status, index, options) => options.indexOf(status) === index)
-                  .map(status => `<option value="${status}" ${status === order.status ? "selected" : ""}>${status}</option>`).join("")}
+            .map(status => `<option value="${status}" ${status === order.status ? "selected" : ""}>${status}</option>`).join("")}
               </select>
             </label>
           ` : ""}
@@ -1467,11 +2193,11 @@
           </div>
           <span class="admin-actions">
             ${order.status === "sent_to_store"
-              ? `<button class="admin-action" type="button" data-store-status="${escapeHtml(order.id)}" data-next-status="preparing">Start preparing</button>`
-              : ""}
+          ? `<button class="admin-action" type="button" data-store-status="${escapeHtml(order.id)}" data-next-status="preparing">Start preparing</button>`
+          : ""}
             ${order.status === "preparing"
-              ? `<button class="admin-action" type="button" data-store-status="${escapeHtml(order.id)}" data-next-status="ready_for_pickup">Mark ready for driver</button>`
-              : ""}
+          ? `<button class="admin-action" type="button" data-store-status="${escapeHtml(order.id)}" data-next-status="ready_for_pickup">Mark ready for driver</button>`
+          : ""}
             ${order.status === "ready_for_pickup" ? "<span class=\"admin-status\">Waiting for admin to assign a driver.</span>" : ""}
           </span>
         </li>
@@ -1486,18 +2212,18 @@
             <p>${escapeHtml(order.contact.name)} · ${escapeHtml(order.contact.phone)}</p>
             <p>${escapeHtml(order.address.street)}, ${escapeHtml(order.address.city)}, ${escapeHtml(order.address.region)} ${escapeHtml(order.address.postalCode)}, ${escapeHtml(order.address.country)}</p>
             ${order.destination
-              ? `<p><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${order.destination.latitude},${order.destination.longitude}`)}" target="_blank" rel="noopener">Navigate to customer in Google Maps</a></p>`
-              : "<p>Customer did not share a GPS pin; use the delivery address above.</p>"}
+          ? `<p><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${order.destination.latitude},${order.destination.longitude}`)}" target="_blank" rel="noopener">Navigate to customer in Google Maps</a></p>`
+          : "<p>Customer did not share a GPS pin; use the delivery address above.</p>"}
             <p>Delivery status: ${escapeHtml(orderStatusLabel(order.status))}</p>
             ${deliveryFeeSummary(order) ? `<p>${escapeHtml(deliveryFeeSummary(order))}</p>` : ""}
           </div>
           ${!["fulfilled", "cancelled"].includes(order.status) ? `
             <span class="admin-actions">
               ${order.trackingActive
-                ? `<button class="admin-action" type="button" data-driver-start="${escapeHtml(order.id)}">Resume live tracking</button>
+            ? `<button class="admin-action" type="button" data-driver-start="${escapeHtml(order.id)}">Resume live tracking</button>
                    <button class="admin-action secondary" type="button" data-driver-stop="${escapeHtml(order.id)}">Pause sharing</button>
                    <button class="admin-action" type="button" data-driver-complete="${escapeHtml(order.id)}">Complete delivery</button>`
-                : `<button class="admin-action" type="button" data-driver-start="${escapeHtml(order.id)}">Start live tracking</button>`}
+            : `<button class="admin-action" type="button" data-driver-start="${escapeHtml(order.id)}">Start live tracking</button>`}
             </span>
           ` : ""}
         </li>
@@ -1668,11 +2394,11 @@
             ${deliveryFeeSummary(order) ? `<p>${escapeHtml(deliveryFeeSummary(order))}</p>` : ""}
             <p>Method: ${escapeHtml(order.paymentMethod === "cash" ? "Cash on delivery" : order.paymentMethod === "paypal" ? "Card / PayPal" : "Manual")}</p>
             ${order.paymentMethod === "cash" && order.paymentStatus === "due_on_delivery" && order.status !== "cancelled"
-              ? `<button class="admin-action secondary" type="button" data-finance-record-cash="${escapeHtml(order.id)}">Record product cash received</button>`
-              : ""}
+          ? `<button class="admin-action secondary" type="button" data-finance-record-cash="${escapeHtml(order.id)}">Record product cash received</button>`
+          : ""}
             ${order.deliveryFeePaymentStatus === "due_on_delivery" && order.status !== "cancelled"
-              ? `<button class="admin-action secondary" type="button" data-finance-record-delivery-fee="${escapeHtml(order.id)}" data-delivery-fee="${Number(order.deliveryFeeKwd)}">Record ${Number(order.deliveryFeeKwd).toFixed(3)} KWD delivery fee received</button>`
-              : ""}
+          ? `<button class="admin-action secondary" type="button" data-finance-record-delivery-fee="${escapeHtml(order.id)}" data-delivery-fee="${Number(order.deliveryFeeKwd)}">Record ${Number(order.deliveryFeeKwd).toFixed(3)} KWD delivery fee received</button>`
+          : ""}
           </div>
         </li>
       `).join("") : "<li class=\"admin-status\">No orders yet.</li>";
@@ -1688,13 +2414,13 @@
       const sizeOptions = [...new Set(document.querySelector("#product-sizes").value.split(",").map(size => size.trim()).filter(Boolean))];
       const colorOptions = [...new Set(document.querySelector("#product-colors").value.split(",").map(option => option.trim()).filter(Boolean))];
       if (sizeOptions.some(size => !SIZE_OPTIONS.includes(size)) || colorOptions.length > 20 ||
-          colorOptions.some(option => option.length > 30)) {
+        colorOptions.some(option => option.length > 30)) {
         throw new Error("Use supported sizes (S, M, L, XL, XXL, 3XL, 4XL) and up to 20 colors of 30 characters or less.");
       }
       if (!name || name.length > 100 || !category || category.length > 50 ||
-          !Number.isFinite(price) || price <= 0 || price > 1000000 ||
-          !icon || icon.length > 8 || !/^#[\da-f]{6}$/i.test(color) ||
-          !description || description.length > 500) {
+        !Number.isFinite(price) || price <= 0 || price > 1000000 ||
+        !icon || icon.length > 8 || !/^#[\da-f]{6}$/i.test(color) ||
+        !description || description.length > 500) {
         throw new Error("Check the product fields. Name, category, price, icon, color, and description are required.");
       }
       return { name, category, price, icon, color, description, sizeOptions, colorOptions, inStock: productInStock.checked };
@@ -1705,13 +2431,13 @@
       const sizeOptions = data.sizeOptions === undefined ? [] : data.sizeOptions;
       const colorOptions = data.colorOptions === undefined ? [] : data.colorOptions;
       if (typeof data.name !== "string" || typeof data.category !== "string" ||
-          typeof data.price !== "number" || !Number.isFinite(data.price) ||
-          typeof data.icon !== "string" || typeof data.color !== "string" ||
-          typeof data.description !== "string" ||
-          !Array.isArray(sizeOptions) || sizeOptions.length > SIZE_OPTIONS.length ||
-          !sizeOptions.every(size => SIZE_OPTIONS.includes(size)) ||
-          !Array.isArray(colorOptions) || colorOptions.length > 20 ||
-          !colorOptions.every(option => typeof option === "string" && option.length > 0 && option.length <= 30)) {
+        typeof data.price !== "number" || !Number.isFinite(data.price) ||
+        typeof data.icon !== "string" || typeof data.color !== "string" ||
+        typeof data.description !== "string" ||
+        !Array.isArray(sizeOptions) || sizeOptions.length > SIZE_OPTIONS.length ||
+        !sizeOptions.every(size => SIZE_OPTIONS.includes(size)) ||
+        !Array.isArray(colorOptions) || colorOptions.length > 20 ||
+        !colorOptions.every(option => typeof option === "string" && option.length > 0 && option.length <= 30)) {
         throw new Error(`The product "${snapshot.id}" has invalid fields. Ask an admin to correct it.`);
       }
       return {
@@ -2012,8 +2738,7 @@
         : cashOnDelivery ? "Cash-on-delivery order placed" : "Order request received";
       document.querySelector("#order-confirmation-id").textContent = `Order number: ${data.orderId}`;
       document.querySelector("#order-confirmation-total").textContent =
-        `Product subtotal: $${Number(data.subtotal).toFixed(2)} USD${
-          paid ? " · paid online" : cashOnDelivery ? " · cash due on delivery" : ""
+        `Product subtotal: $${Number(data.subtotal).toFixed(2)} USD${paid ? " · paid online" : cashOnDelivery ? " · cash due on delivery" : ""
         } · Delivery fee: ${Number(data.deliveryFeeKwd || 0).toFixed(3)} KWD (cash due on delivery)`;
       document.querySelector("#order-confirmation-message").textContent = paid
         ? `PayPal confirmed payment for the products. Pay the ${Number(data.deliveryFeeKwd || 0).toFixed(3)} KWD delivery fee separately in cash to the driver.`
@@ -2073,8 +2798,8 @@
 
     async function initializePayPalButtons() {
       if (!functions || !appCheckConfigured ||
-          !firebaseConfig.paypalClientId ||
-          firebaseConfig.paypalClientId === "YOUR_PAYPAL_CLIENT_ID") return;
+        !firebaseConfig.paypalClientId ||
+        firebaseConfig.paypalClientId === "YOUR_PAYPAL_CLIENT_ID") return;
       try {
         const paypal = await loadPayPalSdk();
         await paypal.Buttons({
@@ -2368,7 +3093,7 @@
           closeSupportTicket.hidden = false;
           await refreshSupportThreads();
         } else {
-            supportThreadPicker.hidden = true;
+          supportThreadPicker.hidden = true;
           supportCategoryRow.hidden = false;
           closeSupportTicket.hidden = true;
           await refreshSupportChat(currentUser.uid);
@@ -3077,7 +3802,7 @@
         document.querySelector("#product-color").value = product.color;
         document.querySelector("#product-description").value = product.description;
         document.querySelector("#product-sizes").value = product.sizeOptions.join(", ");
-      productInStock.checked = product.inStock !== false;
+        productInStock.checked = product.inStock !== false;
         document.querySelector("#product-colors").value = product.colorOptions.join(", ");
         imagePreview.src = product.imageUrl || "";
         imagePreview.hidden = !product.imageUrl;
@@ -3233,10 +3958,10 @@
                 ["admin", "staff", "store", "driver", "security", "hr", "finance", "shopper"].includes(profile.data().role)
                 ? profile.data().role
                 : null;
-                const isOperationsRole = ["driver", "store", "finance"].includes(currentRole);
-                document.querySelector("main").hidden = isOperationsRole;
-                cartButton.hidden = isOperationsRole;
-                if (isOperationsRole) {
+              const isOperationsRole = ["driver", "store", "finance"].includes(currentRole);
+              document.querySelector("main").hidden = isOperationsRole;
+              cartButton.hidden = isOperationsRole;
+              if (isOperationsRole) {
                 cartPanel.hidden = true;
                 cartButton.setAttribute("aria-expanded", "false");
               }
@@ -3338,4 +4063,5 @@
     }
   </script>
 </body>
+
 </html>
